@@ -17,6 +17,9 @@ function FormsWrapper() {
 
   return (
     <div className='flex flex-col gap-2'>
+      <p>
+        Login With GitHub: <a href='/oauth2/authorization/github'>click here</a>
+      </p>
       {showSignUp ? (
         <div>
           <SignupForm />

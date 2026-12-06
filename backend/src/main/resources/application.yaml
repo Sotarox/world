@@ -14,6 +14,19 @@ spring:
           auth: true
           starttls:
             enable: true
+  security:
+    oauth2:
+      client:
+        registration:
+          github:
+            clientId: ${GITHUB_CLIENT_ID}
+            clientSecret: ${GITHUB_CLIENT_SECRET}
+            scope:
+              - read:user
+              - user:email
+  output:
+    ansi:
+      enabled: always
   config:
     import: optional:file:.env[.properties]
 # custom properties for world app
@@ -37,6 +50,12 @@ spring:
     driver-class-name: org.postgresql.Driver
   jpa:
     show-sql: true
+  security:
+    oauth2:
+      client:
+        registration:
+          github:
+            redirect-uri: "http://localhost:8080/login/oauth2/code/github"
 custom:
   base-url: http://localhost:3000
   jwt:
@@ -63,6 +82,12 @@ spring:
     driver-class-name: org.postgresql.Driver
   jpa:
     show-sql: false
+  security:
+    oauth2:
+      client:
+        registration:
+          github:
+            redirect-uri: "https://world.sotaro.dev/login/oauth2/code/github"
 custom:
   base-url: https://world.sotaro.dev
   jwt:
