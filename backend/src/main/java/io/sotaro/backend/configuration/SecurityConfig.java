@@ -62,6 +62,9 @@ public class SecurityConfig {
                         .csrfTokenRequestHandler(requestHandler)
                         .ignoringRequestMatchers(AUTH_ENDPOINTS)
                 )
+                .oauth2Login(oauth2 -> oauth2
+                        .defaultSuccessUrl("/hello", true)
+                )
                 .cors(c -> c.configurationSource(customCorsConfiguration))
                 .exceptionHandling(exceptionHandling ->
                         exceptionHandling.authenticationEntryPoint(unauthorizedHandler)
